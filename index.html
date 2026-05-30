@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiqueta y Protocolo Empresarial</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@4.5.9/index.min.css" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: #0f172a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            background: rgba(51, 65, 85, 0.7);
+            border-color: rgba(96, 165, 250, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .nav-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background: #60a5fa;
+            box-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
+            transform: scale(1.3);
+        }
+        .nav-dot:hover { background: #93c5fd; }
+        .progress-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+            transition: width 0.3s ease;
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 60;
+        }
+        .icon-circle {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .timeline-line {
+            width: 3px;
+            background: linear-gradient(to bottom, #60a5fa, #a78bfa, #f472b6);
+            border-radius: 2px;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(51, 65, 85, 0.5);
+            color: #94a3b8;
+            border: 1px solid transparent;
+        }
+        .tab-btn.active {
+            background: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+        .tab-btn:hover:not(.active) {
+            background: rgba(71, 85, 105, 0.5);
+            color: #cbd5e1;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .accordion-content.open {
+            max-height: 1000px;
+        }
+        .pulse-ring {
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .quiz-option {
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(51, 65, 85, 0.3);
+        }
+        .quiz-option:hover {
+            background: rgba(96, 165, 250, 0.15);
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+        .quiz-option.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(34, 197, 94, 0.5);
+            color: #4ade80;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #f87171;
+        }
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(96,165,250,0.15), transparent 70%);
+            top: -100px; right: -100px;
+            border-radius: 50%;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(167,139,250,0.1), transparent 70%);
+            bottom: -50px; left: -50px;
+            border-radius: 50%;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        .modal-overlay.show { display: flex; }
+        .tip-card {
+            position: relative;
+            padding-left: 24px;
+        }
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 8px;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #60a5fa;
+            box-shadow: 0 0 8px rgba(96,165,250,0.5);
+        }
+        .checklist-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(148,163,184,0.1);
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .check-box {
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            border: 2px solid rgba(148,163,184,0.3);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .check-box.checked {
+            background: #22c55e;
+            border-color: #22c55e;
+        }
+        .print-section { display: none; }
+        @media print {
+            body { background: white; color: black; }
+            .no-print { display: none !important; }
+            .print-section { display: block; }
+            .glass-card { border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar no-print" id="progressBar" style="width: 0%"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="fixed right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3 no-print" id="navDots">
+        <div class="nav-dot active" data-section="hero" title="Inicio"></div>
+        <div class="nav-dot" data-section="intro" title="Introducción"></div>
+        <div class="nav-dot" data-section="diferencias" title="Diferencias"></div>
+        <div class="nav-dot" data-section="profesional" title="Etiqueta Profesional"></div>
+        <div class="nav-dot" data-section="comunicacion" title="Comunicación"></div>
+        <div class="nav-dot" data-section="reuniones" title="Reuniones"></div>
+        <div class="nav-dot" data-section="digital" title="Etiqueta Digital"></div>
+        <div class="nav-dot" data-section="mesa" title="Etiqueta en la Mesa"></div>
+        <div class="nav-dot" data-section="networking" title="Networking"></div>
+        <div class="nav-dot" data-section="casos" title="Casos Prácticos"></div>
+        <div class="nav-dot" data-section="quiz" title="Quiz"></div>
+        <div class="nav-dot" data-section="checklist" title="Checklist"></div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative px-6">
+        <div class="max-w-4xl text-center relative z-10">
+            <div class="float mb-8">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-5 py-2">
+                    <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm text-slate-300">Guía Completa para Práctica Empresarial</span>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                <span class="gradient-text">Etiqueta y</span><br>
+                <span class="text-white">Protocolo Empresarial</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Guía interactiva para estudiantes de práctica empresarial. Aprende las normas de comportamiento profesional que marcarán la diferencia en tu desarrollo laboral.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('intro').scrollIntoView()" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-semibold transition-all hover:shadow-lg hover:shadow-blue-500/25">
+                    Comenzar a Aprender ↓
+                </button>
+                <button onclick="window.print()" class="px-8 py-3 glass hover:bg-slate-700 text-slate-300 rounded-full font-semibold transition-all">
+                    📄 Imprimir Guía
+                </button>
+            </div>
+            <div class="mt-16 flex justify-center gap-8 text-sm text-slate-500">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-slate-300">12</div>
+                    <div>Módulos</div>
+                </div>
+                <div class="w-px bg-slate-700"></div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-slate-300">50+</div>
+                    <div>Consejos</div>
+                </div>
+                <div class="w-px bg-slate-700"></div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-slate-300">10</div>
+                    <div>Quiz</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: INTRODUCCIÓN -->
+    <section id="intro" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-blue-500/20 text-blue-400 mb-4">Módulo 1</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">¿Qué es la Etiqueta y el Protocolo?</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="icon-circle bg-blue-500/20 text-blue-400">🎩</div>
+                        <h3 class="text-xl font-semibold">La Etiqueta</h3>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        La <strong class="text-slate-200">etiqueta</strong> es el conjunto de normas y reglas de comportamiento social que regulan las relaciones interpersonales. En el ámbito empresarial, se refiere a las formas de cortesía, respeto y consideración hacia los demás.
+                    </p>
+                    <div class="tip-card text-sm text-slate-400">
+                        <span class="text-slate-200 font-medium">Piensa en la etiqueta como...</span><br>
+                        El "manual de buenas maneras" que nos ayuda a convivir y trabajar armoniosamente con otros.
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="icon-circle bg-purple-500/20 text-purple-400">📋</div>
+                        <h3 class="text-xl font-semibold">El Protocolo</h3>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        El <strong class="text-slate-200">protocolo</strong> es el conjunto de reglas y formalidades establecidas para eventos oficiales, ceremonias y actos institucionales. Es más rígido y estructurado que la etiqueta.
+                    </p>
+                    <div class="tip-card text-sm text-slate-400">
+                        <span class="text-slate-200 font-medium">Piensa en el protocolo como...</span><br>
+                        El "guión oficial" que indica cómo deben desarrollarse los actos formales, quién va primero, dónde se sienta cada persona, etc.
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-8 mt-8 border-l-4 border-l-blue-500">
+                <h4 class="font-semibold text-lg mb-3">💡 ¿Por qué es importante para tu práctica empresarial?</h4>
+                <p class="text-slate-400 leading-relaxed">
+                    Dominar la etiqueta y el protocolo empresarial te permitirá causar una <strong class="text-blue-400">primera impresión positiva</strong>, construir relaciones profesionales sólidas, evitar malentendidos culturales y demostrar profesionalismo desde el primer día de tu práctica. Es la diferencia entre ser percibido como un practicante novato y ser tratado como un profesional en formación.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: DIFERENCIAS -->
+    <section id="diferencias" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-purple-500/20 text-purple-400 mb-4">Módulo 2</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Diferencias Clave</h2>
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-slate-700">
+                                <th class="p-6 text-slate-400 font-semibold">Aspecto</th>
+                                <th class="p-6 text-blue-400 font-semibold">🎩 Etiqueta</th>
+                                <th class="p-6 text-purple-400 font-semibold">📋 Protocolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+                                <td class="p-6 text-slate-200 font-medium">Naturaleza</td>
+                                <td class="p-6 text-slate-400">Flexible, basada en costumbres</td>
+                                <td class="p-6 text-slate-400">Rígido, basado en normas establecidas</td>
+                            </tr>
+                            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+                                <td class="p-6 text-slate-200 font-medium">Ámbito</td>
+                                <td class="p-6 text-slate-400">Vida social y profesional cotidiana</td>
+                                <td class="p-6 text-slate-400">Eventos oficiales y ceremonias</td>
+                            </tr>
+                            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+                                <td class="p-6 text-slate-200 font-medium">Objetivo</td>
+                                <td class="p-6 text-slate-400">Facilitar la convivencia</td>
+                                <td class="p-6 text-slate-400">Organizar actos con formalidad</td>
+                            </tr>
+                            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+                                <td class="p-6 text-slate-200 font-medium">Ejemplo</td>
+                                <td class="p-6 text-slate-400">Saludar con la mano, vestir apropiadamente</td>
+                                <td class="p-6 text-slate-400">Orden de precedencia en un acto oficial</td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/20">
+                                <td class="p-6 text-slate-200 font-medium">Adaptabilidad</td>
+                                <td class="p-6 text-slate-400">Se adapta al contexto cultural</td>
+                                <td class="p-6 text-slate-400">Sigue reglas fijas predefinidas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ETIQUETA PROFESIONAL -->
+    <section id="profesional" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-pink-500/20 text-pink-400 mb-4">Módulo 3</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Etiqueta Profesional</h2>
+            <p class="text-slate-400 mb-10 max-w-2xl">Las bases del comportamiento profesional que todo practicante debe dominar desde el primer día.</p>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-3 mb-8 no-print">
+                <button class="tab-btn active" data-tab="vestimenta">👔 Vestimenta</button>
+                <button class="tab-btn" data-tab="puntualidad">⏰ Puntualidad</button>
+                <button class="tab-btn" data-tab="presentacion">🤝 Presentación</button>
+                <button class="tab-btn" data-tab="actitud">💪 Actitud</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tab-vestimenta" class="tab-content">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold mb-6">Código de Vestimenta Empresarial</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center p-6 rounded-xl bg-slate-800/50">
+                            <div class="text-4xl mb-3">👔</div>
+                            <h4 class="font-semibold text-blue-400 mb-2">Formal</h4>
+                            <p class="text-sm text-slate-400">Traje completo, corbata, zapatos de vestir. Para reuniones importantes y presentaciones a clientes.</p>
+                        </div>
+                        <div class="text-center p-6 rounded-xl bg-slate-800/50">
+                            <div class="text-4xl mb-3">👕</div>
+                            <h4 class="font-semibold text-green-400 mb-2">Business Casual</h4>
+                            <p class="text-sm text-slate-400">Camisa o blusa, pantalón de vestir o falda, sin corbata. El estándar más común en oficinas modernas.</p>
+                        </div>
+                        <div class="text-center p-6 rounded-xl bg-slate-800/50">
+                            <div class="text-4xl mb-3">👟</div>
+                            <h4 class="font-semibold text-yellow-400 mb-2">Casual</h4>
+                            <p class="text-sm text-slate-400">Ropa cómoda pero presentable. Solo si la empresa lo permite explícitamente. Nunca jeans rotos ni camisetas con estampados.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30">
+                        <p class="text-yellow-300 text-sm">⚠️ <strong>Regla de oro:</strong> Si tienes dudas sobre qué vestir, es mejor estar un poco más formal que demasiado casual. Observa cómo se viste tu supervisor y adáptate.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-puntualidad" class="tab-content hidden">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold mb-6">La Puntualidad como Valor Profesional</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-green-400 mb-3">✅ Haz esto:</h4>
+                            <div class="tip-card text-slate-400 text-sm mb-2">Llega 10-15 minutos antes a tu primer día</div>
+                            <div class="tip-card text-slate-400 text-sm mb-2">Avisa con anticipación si tendrás un retraso inevitable</div>
+                            <div class="tip-card text-slate-400 text-sm mb-2">Prepara tu material la noche anterior</div>
+                            <div class="tip-card text-slate-400 text-sm mb-2">Respeta los horarios de almuerzo y descanso</div>
+                            <div class="tip-card text-slate-400 text-sm">Entrega tus tareas antes del plazo establecido</div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-red-400 mb-3">❌ Evita esto:</h4>
+                            <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Llegar tarde recurrentemente sin justificación</div>
+                            <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Salir antes de la hora sin permiso</div>
+                            <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Perder tiempo en redes sociales durante horario laboral</div>
+                            <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Hacer llamadas personales largas en la oficina</div>
+                            <div class="tip-card text-slate-400 text-sm" style="color:#f87171;">Ausentarte sin notificar a tu supervisor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-presentacion" class="tab-content hidden">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold mb-6">Protocolo de Presentación</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="icon-circle bg-blue-500/20 text-blue-400 text-sm font-bold">1</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200">El saludo</h4>
+                                <p class="text-slate-400 text-sm mt-1">Ofrece un apretón de manos firme (ni débil ni aplastante), mantén contacto visual y sonríe. En muchas culturas latinoamericanas, el beso en la mejilla es común entre mujeres o entre hombre y mujer en contextos informales, pero en el ámbito empresarial el apretón de manos es el estándar seguro.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="icon-circle bg-blue-500/20 text-blue-400 text-sm font-bold">2</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200">Presentación formal</h4>
+                                <p class="text-slate-400 text-sm mt-1">Se presenta primero a la persona de menor rango a la de mayor rango: <em>"Licenciada García, le presento a Carlos Mendoza, nuestro nuevo practicante."</em> Usa siempre el tratamiento formal (Señor, Señora, Doctor, Licenciado) hasta que te indiquen lo contrario.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="icon-circle bg-blue-500/20 text-blue-400 text-sm font-bold">3</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200">Tarjeta de presentación</h4>
+                                <p class="text-slate-400 text-sm mt-1">Siempre lleva tarjetas de presentación. Entrégalas con ambas manos, con el texto orientado hacia el receptor. Cuando recibas una tarjeta, léela brevemente como señal de respeto y guárdala con cuidado.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="icon-circle bg-blue-500/20 text-blue-400 text-sm font-bold">4</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200">Elevator Pitch</h4>
+                                <p class="text-slate-400 text-sm mt-1">Prepara una presentación de 30 segundos: <em>"Hola, soy [nombre], estudiante de [carrera] en [universidad]. Estoy realizando mi práctica en [empresa] donde me enfoco en [área]. Me apasiona [interés profesional]."</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-actitud" class="tab-content hidden">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold mb-6">Actitud Profesional del Practicante</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex gap-3 items-start p-4 rounded-xl bg-slate-800/30">
+                            <span class="text-green-400 text-xl">🟢</span>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Proactividad</h4>
+                                <p class="text-slate-400 text-xs mt-1">No esperes a que te asignen tareas. Ofrece ayuda, investiga, propón ideas.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-4 rounded-xl bg-slate-800/30">
+                            <span class="text-green-400 text-xl">🟢</span>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Humildad</h4>
+                                <p class="text-slate-400 text-xs mt-1">Reconoce que estás aprendiendo. Acepta críticas constructivas sin ponerte a la defensiva.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-4 rounded-xl bg-slate-800/30">
+                            <span class="text-green-400 text-xl">🟢</span>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Discreción</h4>
+                                <p class="text-slate-400 text-xs mt-1">La información de la empresa es confidencial. No compartas datos internos en redes sociales.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-4 rounded-xl bg-slate-800/30">
+                            <span class="text-green-400 text-xl">🟢</span>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Respeto</h4>
+                                <p class="text-slate-400 text-xs mt-1">Trata a todos con respeto, desde el CEO hasta el personal de limpieza. Todos son importantes.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-4 rounded-xl bg-slate-800/30">
+                            <span class="text-green-400 text-xl">🟢</span>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Responsabilidad</h4>
+                                <p class="text-slate-400 text-xs mt-1">Cumple con tus tareas, entrega a tiempo y asume tus errores sin buscar excusas.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-4 rounded-xl bg-slate-800/30">
+                            <span class="text-green-400 text-xl">🟢</span>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Adaptabilidad</h4>
+                                <p class="text-slate-400 text-xs mt-1">Cada empresa tiene su cultura. Observa, aprende y adáptate sin intentar cambiar todo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: COMUNICACIÓN -->
+    <section id="comunicacion" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-green-500/20 text-green-400 mb-4">Módulo 4</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Comunicación Profesional</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-lg font-semibold mb-4">🗣️ Comunicación Verbal</h3>
+                    <div class="space-y-3">
+                        <div class="tip-card text-slate-400 text-sm">Usa un tono de voz claro y moderado, ni muy alto ni muy bajo</div>
+                        <div class="tip-card text-slate-400 text-sm">Evita muletillas ("ehhh", "este...", "o sea")</div>
+                        <div class="tip-card text-slate-400 text-sm">No interrumpas cuando alguien está hablando</div>
+                        <div class="tip-card text-slate-400 text-sm">Adapta tu lenguaje al interlocutor (técnico con técnicos, simple con clientes)</div>
+                        <div class="tip-card text-slate-400 text-sm">Practica la escucha activa: asiente, parafrasea, haz preguntas</div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-lg font-semibold mb-4">✉️ Comunicación Escrita</h3>
+                    <div class="space-y-3">
+                        <div class="tip-card text-slate-400 text-sm">Revisa la ortografía y gramática antes de enviar cualquier mensaje</div>
+                        <div class="tip-card text-slate-400 text-sm">Usa estructura: asunto claro, saludo, cuerpo conciso, cierre profesional</div>
+                        <div class="tip-card text-slate-400 text-sm">Evita emojis en correos formales (usa con moderación en chat interno)</div>
+                        <div class="tip-card text-slate-400 text-sm">No uses MAYÚSCULAS (se interpreta como gritar)</div>
+                        <div class="tip-card text-slate-400 text-sm">Responde en un plazo razonable (máximo 24 horas en días hábiles)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-8 mt-6">
+                <h3 class="text-lg font-semibold mb-4">🎭 Lenguaje Corporal</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-800/50 text-center">
+                        <div class="text-3xl mb-2">👁️</div>
+                        <h4 class="font-semibold text-sm text-slate-200 mb-1">Contacto Visual</h4>
+                        <p class="text-xs text-slate-400">Mantén contacto visual el 60-70% del tiempo. Demuestra interés y confianza.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 text-center">
+                        <div class="text-3xl mb-2">🧍</div>
+                        <h4 class="font-semibold text-sm text-slate-200 mb-1">Postura</h4>
+                        <p class="text-xs text-slate-400">Siéntate erguido, hombros atrás. Evita cruzar los brazos (señal de cerrado/defensivo).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 text-center">
+                        <div class="text-3xl mb-2">😊</div>
+                        <h4 class="font-semibold text-sm text-slate-200 mb-1">Expresión Facial</h4>
+                        <p class="text-xs text-slate-400">Sonríe de forma natural. Tu cara debe reflejar el tono de la conversación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: REUNIONES -->
+    <section id="reuniones" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-orange-500/20 text-orange-400 mb-4">Módulo 5</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Protocolo de Reuniones</h2>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <div class="timeline-line absolute left-8 top-0 bottom-0 hidden md:block"></div>
+                
+                <div class="flex flex-col md:flex-row gap-6 md:gap-0">
+                    <!-- Antes -->
+                    <div class="md:w-1/3 md:pr-12 md:text-right pl-0 md:pl-0 relative">
+                        <div class="w-16 h-16 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-xl md:absolute md:left-0 md:-translate-x-1/2 z-10 mb-4 md:mb-0">1</div>
+                        <div class="md:mt-4">
+                            <h3 class="text-lg font-semibold text-blue-400 mb-2">Antes de la Reunión</h3>
+                            <div class="glass-card rounded-xl p-4 text-sm text-slate-400 space-y-2">
+                                <p>• Confirma tu asistencia con anticipación</p>
+                                <p>• Revisa la agenda y prepara tus aportes</p>
+                                <p>• Llega 5 minutos antes</p>
+                                <p>• Silencia tu teléfono</p>
+                                <p>• Investiga a los participantes si son externos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Durante -->
+                    <div class="md:w-1/3 md:px-6 pl-0 md:pl-0 relative">
+                        <div class="w-16 h-16 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold text-xl md:absolute md:left-0 md:-translate-x-1/2 z-10 mb-4 md:mb-0">2</div>
+                        <div class="md:mt-4">
+                            <h3 class="text-lg font-semibold text-purple-400 mb-2">Durante la Reunión</h3>
+                            <div class="glass-card rounded-xl p-4 text-sm text-slate-400 space-y-2">
+                                <p>• Espera tu turno para hablar</p>
+                                <p>• Sé conciso y ve al punto</p>
+                                <p>• No uses el celular</p>
+                                <p>• Toma notas relevantes</p>
+                                <p>• Muestra respeto por todas las opiniones</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Después -->
+                    <div class="md:w-1/3 md:pl-12 relative">
+                        <div class="w-16 h-16 rounded-full bg-pink-500 flex items-center justify-center text-white font-bold text-xl md:absolute md:left-0 md:-translate-x-1/2 z-10 mb-4 md:mb-0">3</div>
+                        <div class="md:mt-4">
+                            <h3 class="text-lg font-semibold text-pink-400 mb-2">Después de la Reunión</h3>
+                            <div class="glass-card rounded-xl p-4 text-sm text-slate-400 space-y-2">
+                                <p>• Cumple con los compromisos adquiridos</p>
+                                <p>• Envía seguimiento si fue acordado</p>
+                                <p>• Agradece la oportunidad de participar</p>
+                                <p>• Organiza tus notas y acciones pendientes</p>
+                                <p>• Comparte aprendizajes con tu equipo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reuniones Virtuales -->
+            <div class="glass-card rounded-2xl p-8 mt-10">
+                <h3 class="text-xl font-semibold mb-4">💻 Protocolo para Reuniones Virtuales</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-green-400 mb-3">✅ Buenas prácticas:</h4>
+                        <div class="tip-card text-slate-400 text-sm mb-2">Prueba tu cámara y micrófono antes</div>
+                        <div class="tip-card text-slate-400 text-sm mb-2">Elige un fondo limpio y profesional</div>
+                        <div class="tip-card text-slate-400 text-sm mb-2">Mantén la cámara encendida cuando sea posible</div>
+                        <div class="tip-card text-slate-400 text-sm mb-2">Vístete como si fuera presencial (al menos de la cintura para arriba)</div>
+                        <div class="tip-card text-slate-400 text-sm">Usa la función de "mano levantada" para pedir la palabra</div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-red-400 mb-3">❌ Errores comunes:</h4>
+                        <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Unirse tarde sin disculparse</div>
+                        <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Tener ruido de fondo (TV, mascotas, familia)</div>
+                        <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Hablar con la boca llena o masticar chicle</div>
+                        <div class="tip-card text-slate-400 text-sm mb-2" style="color:#f87171;">Mirar el celular durante la reunión</div>
+                        <div class="tip-card text-slate-400 text-sm" style="color:#f87171;">Interrumpir a otros (hay delay en audio)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ETIQUETA DIGITAL -->
+    <section id="digital" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-cyan-500/20 text-cyan-400 mb-4">Módulo 6</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Etiqueta Digital y Netiqueta</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl">El mundo digital tiene sus propias reglas de comportamiento profesional que todo practicante debe conocer.</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Email -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl mb-4">📧</div>
+                    <h3 class="text-lg font-semibold mb-4">Correo Electrónico</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="p-3 rounded-lg bg-slate-800/50">
+                            <strong class="text-slate-200 text-xs">Asunto:</strong> Claro y específico
+                            <div class="text-xs text-green-400 mt-1">"Informe mensual de ventas - Mayo 2026"</div>
+                            <div class="text-xs text-red-400 mt-1 line-through">"algo importante"</div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-800/50">
+                            <strong class="text-slate-200 text-xs">Saludo:</strong> Formal siempre
+                            <div class="text-xs text-green-400 mt-1">"Estimada Sra. López:"</div>
+                            <div class="text-xs text-red-400 mt-1 line-through">"Hola!"</div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-800/50">
+                            <strong class="text-slate-200 text-xs">Cierre:</strong> Profesional
+                            <div class="text-xs text-green-400 mt-1">"Quedo atento. Saludos cordiales."</div>
+                            <div class="text-xs text-red-400 mt-1 line-through">"Bye"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="text-lg font-semibold mb-4">WhatsApp Laboral</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="tip-card">Respeta horarios: no envíes mensajes fuera del horario laboral</div>
+                        <div class="tip-card">Sé conciso: evita audios largos de más de 2 minutos</div>
+                        <div class="tip-card">No uses el chat laboral para temas personales</div>
+                        <div class="tip-card">Evita emojis excesivos o memes en grupos de trabajo</div>
+                        <div class="tip-card">Confirma recepción de mensajes importantes</div>
+                    </div>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h3 class="text-lg font-semibold mb-4">Redes Sociales</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="tip-card">No publiques fotos de la oficina sin autorización</div>
+                        <div class="tip-card">No compartas información confidencial de la empresa</div>
+                        <div class="tip-card">Cuida tu imagen personal: los reclutadores revisan redes</div>
+                        <div class="tip-card">Si mencionas a tu empresa, sé respetuoso</div>
+                        <div class="tip-card">LinkedIn: mantén tu perfil actualizado y profesional</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo de Email -->
+            <div class="glass-card rounded-2xl p-8 mt-8">
+                <h3 class="text-lg font-semibold mb-4">📝 Ejemplo de Email Profesional para Practicante</h3>
+                <div class="bg-slate-800/50 rounded-xl p-6 font-mono text-sm">
+                    <div class="mb-3"><span class="text-slate-500">Para:</span> <span class="text-blue-400">jlopez@empresa.com</span></div>
+                    <div class="mb-3"><span class="text-slate-500">Asunto:</span> <span class="text-yellow-400">Entrega de informe de análisis de mercado - Semana 3</span></div>
+                    <hr class="border-slate-700 my-4">
+                    <div class="text-slate-300 leading-relaxed space-y-3">
+                        <p>Estimado Lic. López:</p>
+                        <p>Espero que se encuentre bien.</p>
+                        <p>Le envío adjunto el informe de análisis de mercado correspondiente a la tercera semana de mi práctica, tal como fue acordado en nuestra reunión del lunes.</p>
+                        <p>He incluido los datos de los tres principales competidores y un comparativo de precios. Quedo a su disposición para cualquier observación o ajuste que considere necesario.</p>
+                        <p>Agradezco su tiempo y orientación.</p>
+                        <p>Saludos cordiales,</p>
+                        <p class="text-blue-400">María Fernanda Torres<br><span class="text-slate-500">Practicante - Departamento de Marketing</span><br><span class="text-slate-500">Universidad Nacional | Tel: +52 55 1234 5678</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: ETIQUETA EN LA MESA -->
+    <section id="mesa" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-amber-500/20 text-amber-400 mb-4">Módulo 7</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Etiqueta en la Mesa</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl">Las comidas de negocios son extensiones de la oficina. Tu comportamiento en la mesa refleja tu profesionalismo.</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-lg font-semibold mb-4">🍽️ Reglas Básicas</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="tip-card">Espera a que todos estén servidos antes de empezar</div>
+                        <div class="tip-card">Coloca la servilleta en el regazo al sentarte</div>
+                        <div class="tip-card">No comas con la boca abierta ni hables con comida en la boca</div>
+                        <div class="tip-card">Usa los cubiertos de afuera hacia adentro</div>
+                        <div class="tip-card">No apoyes los codos en la mesa</div>
+                        <div class="tip-card">Mastica con la boca cerrada</div>
+                        <div class="tip-card">No uses el teléfono en la mesa</div>
+                        <div class="tip-card">Pide el mismo tipo de plato que tu anfitrión (si es entrante, entrante; si es principal, principal)</div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-lg font-semibold mb-4">🍷 En Comidas de Negocios</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="tip-card">El anfitrión decide cuándo empezar y terminar</div>
+                        <div class="tip-card">No pidas el plato más caro del menú</div>
+                        <div class="tip-card">Si bebes alcohol, hazlo con moderación (máximo 1 copa)</div>
+                        <div class="tip-card">El negocio se habla después del plato principal, nunca antes</div>
+                        <div class="tip-card">No pidas comida para llevar sobras</div>
+                        <div class="tip-card">Agradece al anfitrión al final de la comida</div>
+                        <div class="tip-card">Si eres tú quien invita, paga discretamente (pide la cuenta antes de terminar)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posición de cubiertos -->
+            <div class="glass-card rounded-2xl p-8 mt-6">
+                <h3 class="text-lg font-semibold mb-4">🔪 Posición de Cubiertos</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 rounded-xl bg-slate-800/50">
+                        <div class="text-2xl mb-2">🍴</div>
+                        <p class="text-xs text-slate-300 font-medium">Cuchillo y tenedor juntos</p>
+                        <p class="text-xs text-slate-500 mt-1">"He terminado"</p>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-slate-800/50">
+                        <div class="text-2xl mb-2">🔪</div>
+                        <p class="text-xs text-slate-300 font-medium">En forma de V invertida</p>
+                        <p class="text-xs text-slate-500 mt-1">"Estoy haciendo una pausa"</p>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-slate-800/50">
+                        <div class="text-2xl mb-2">🥄</div>
+                        <p class="text-xs text-slate-300 font-medium">Cuchara en el plato</p>
+                        <p class="text-xs text-slate-500 mt-1">"No me sirva más"</p>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-slate-800/50">
+                        <div class="text-2xl mb-2">🍷</div>
+                        <p class="text-xs text-slate-300 font-medium">Copa por el tallo</p>
+                        <p class="text-xs text-slate-500 mt-1">Siempre, nunca por el cuerpo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: NETWORKING -->
+    <section id="networking" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-indigo-500/20 text-indigo-400 mb-4">Módulo 8</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Networking y Relaciones Profesionales</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl">Construir una red de contactos es fundamental para tu carrera. Hazlo con etiqueta y autenticidad.</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-lg font-semibold mb-4">🤝 Cómo Hacer Networking Efectivo</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Sé genuino</h4>
+                                <p class="text-xs text-slate-400 mt-1">Interésate realmente por la otra persona, no solo por lo que puede ofrecerte.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Prepara tu presentación</h4>
+                                <p class="text-xs text-slate-400 mt-1">Ten listo tu elevator pitch de 30 segundos que diga quién eres y qué haces.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Haz preguntas inteligentes</h4>
+                                <p class="text-xs text-slate-400 mt-1">"¿Cómo comenzó en esta industria?" "¿Qué consejo le daría a alguien que empieza?"</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">4</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Da antes de recibir</h4>
+                                <p class="text-xs text-slate-400 mt-1">Ofrece ayuda, comparte un artículo interesante, conecta personas.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">5</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-200 text-sm">Haz seguimiento</h4>
+                                <p class="text-xs text-slate-400 mt-1">Envía un mensaje de LinkedIn en las 48 horas siguientes recordando la conversación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-lg font-semibold mb-4">🚫 Errores de Networking</h3>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="tip-card" style="color:#f87171;">Hablar solo de ti mismo sin mostrar interés en el otro</div>
+                        <div class="tip-card" style="color:#f87171;">Pedir trabajo directamente en la primera interacción</div>
+                        <div class="tip-card" style="color:#f87171;">Ser demasiado insistente con el seguimiento</div>
+                        <div class="tip-card" style="color:#f87171;">Hablar mal de empresas o colegas anteriores</div>
+                        <div class="tip-card" style="color:#f87171;">Interrumpir conversaciones ajenas sin tacto</div>
+                        <div class="tip-card" style="color:#f87171;">Usar el teléfono mientras hablas con alguien</div>
+                        <div class="tip-card" style="color:#f87171;">Olvidar los nombres de las personas</div>
+                    </div>
+                    <div class="mt-6 p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+                        <p class="text-indigo-300 text-sm">💡 <strong>Tip:</strong> Lleva un pequeño cuaderno donde anotes nombres y datos clave de las personas que conoces. Te sorprenderá lo útil que es.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: CASOS PRÁCTICOS -->
+    <section id="casos" class="py-24 px-6 section-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="badge bg-red-500/20 text-red-400 mb-4">Módulo 9</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Casos Prácticos</h2>
+            <p class="text-slate-400 mb-8">Analiza estas situaciones reales y reflexiona sobre la respuesta correcta.</p>
+
+            <div class="space-y-6">
+                <!-- Caso 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleAccordion(this)">
+                        <div class="flex items-center gap-4">
+                            <div class="icon-circle bg-red-500/20 text-red-400">📌</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-200">Caso 1: El retraso del primer día</h3>
+                                <p class="text-sm text-slate-500 mt-1">¿Cómo manejar una llegada tarde el primer día de práctica?</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 pt-0">
+                            <div class="bg-slate-800/50 rounded-xl p-5">
+                                <p class="text-slate-300 text-sm mb-4"><strong>Situación:</strong> Es tu primer día de práctica. Hay tráfico inesperado y llegarás 20 minutos tarde. ¿Qué haces?</p>
+                                <div class="p-4 rounded-lg bg-green-500/10 border border-green-500/30 mb-3">
+                                    <p class="text-green-300 text-sm">✅ <strong>Respuesta correcta:</strong> Llama o envía un mensaje a tu supervisor INMEDIATAMENTE (no esperes a llegar). Di: "Buenos días, soy [nombre], practicante de [área]. Lamento informarle que debido a [razón], llegaré aproximadamente 20 minutos tarde. Estoy en camino y lamento las molestias." Al llegar, preséntate formalmente y discúlpate brevemente.</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-red-500/10 border border-red-500/30">
+                                    <p class="text-red-300 text-sm">❌ <strong>Incorrecto:</strong> Llegar tarde sin avisar, inventar una excusa elaborada, o no disculparte.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caso 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleAccordion(this)">
+                        <div class="flex items-center gap-4">
+                            <div class="icon-circle bg-orange-500/20 text-orange-400">📌</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-200">Caso 2: La comida con el cliente</h3>
+                                <p class="text-sm text-slate-500 mt-1">Tu jefe te invita a acompañarlo a una comida con un cliente importante.</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 pt-0">
+                            <div class="bg-slate-800/50 rounded-xl p-5">
+                                <p class="text-slate-300 text-sm mb-4"><strong>Situación:</strong> Tu supervisor te invita a una comida de negocios con un cliente potencial. No estás seguro de cómo comportarte.</p>
+                                <div class="p-4 rounded-lg bg-green-500/10 border border-green-500/30 mb-3">
+                                    <p class="text-green-300 text-sm">✅ <strong>Respuesta correcta:</strong> Agradece la invitación. Viste formal (business formal). Durante la comida: escucha más de lo que hablas, no toques temas polémicos (política, religión), no uses el teléfono, espera a que el cliente pida primero, pide un plato de precio moderado, y si te preguntan tu opinión, responde de forma breve y profesional. Al final, agradece a ambos.</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-red-500/10 border border-red-500/30">
+                                    <p class="text-red-300 text-sm">❌ <strong>Incorrecto:</strong> Dominar la conversación, pedir el plato más caro, hablar de tu vida personal, usar el celular, o beber alcohol en exceso.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caso 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleAccordion(this)">
+                        <div class="flex items-center gap-4">
+                            <div class="icon-circle bg-yellow-500/20 text-yellow-400">📌</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-200">Caso 3: El email con error</h3>
+                                <p class="text-sm text-slate-500 mt-1">Envías un correo importante con errores ortográficos a toda la gerencia.</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 pt-0">
+                            <div class="bg-slate-800/50 rounded-xl p-5">
+                                <p class="text-slate-300 text-sm mb-4"><strong>Situación:</strong> Envías un informe por correo a la gerencia y te das cuenta de que tiene varios errores ortográficos y un dato incorrecto.</p>
+                                <div class="p-4 rounded-lg bg-green-500/10 border border-green-500/30 mb-3">
+                                    <p class="text-green-300 text-sm">✅ <strong>Respuesta correcta:</strong> No ignores el error. Envía un correo de seguimiento promptly: "Estimados, disculpen, la versión anterior del informe contenía algunos errores. Adjunto la versión corregida para su revisión. Lamento las molestias." Asume el error, corrige, y aprende: siempre revisa antes de enviar.</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-red-500/10 border border-red-500/30">
+                                    <p class="text-red-300 text-sm">❌ <strong>Incorrecto:</strong> Ignorar el error, culpar a alguien más, o enviar 10 correos de disculpa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caso 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex items-center justify-between" onclick="toggleAccordion(this)">
+                        <div class="flex items-center gap-4">
+                            <div class="icon-circle bg-purple-500/20 text-purple-400">📌</div>
+                            <div>
+                                <h3 class="font-semibold text-slate-200">Caso 4: El rumor de oficina</h3>
+                                <p class="text-sm text-slate-500 mt-1">Un compañero te cuenta un rumor sobre un despido inminente.</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 pt-0">
+                            <div class="bg-slate-800/50 rounded-xl p-5">
+                                <p class="text-slate-300 text-sm mb-4"><strong>Situación:</strong> Un colega te dice en confianza: "¿Sabías que van a despedir a medio departamento el próximo mes?" y te pide que no lo digas.</p>
+                                <div class="p-4 rounded-lg bg-green-500/10 border border-green-500/30 mb-3">
+                                    <p class="text-green-300 text-sm">✅ <strong>Respuesta correcta:</strong> No difundas el rumor. Responde algo como: "Prefiero no comentar sobre eso, mejor esperamos información oficial." Los rumores dañan el ambiente laboral y tu reputación. Si te preguntan, di: "No tengo información oficial al respecto."</p>
+                                </div>
+                                <div class="p-4 rounded-lg bg-red-500/10 border border-red-500/30">
+                                    <p class="text-red-300 text-sm">❌ <strong>Incorrecto:</strong> Compartir el rumor con otros, especular sobre quién será despedido, o usar la información para tu beneficio.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: QUIZ -->
+    <section id="quiz" class="py-24 px-6 section-hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="badge bg-emerald-500/20 text-emerald-400 mb-4">Módulo 10</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Pon a Prueba tus Conocimientos</h2>
+            <p class="text-slate-400 mb-8">Responde estas preguntas para evaluar cuánto has aprendido sobre etiqueta y protocolo empresarial.</p>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- Las preguntas se generan con JS -->
+            </div>
+
+            <div id="quiz-results" class="hidden mt-8">
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="text-6xl mb-4" id="result-emoji"></div>
+                    <h3 class="text-2xl font-bold mb-2" id="result-title"></h3>
+                    <p class="text-slate-400 mb-6" id="result-message"></p>
+                    <div class="text-4xl font-bold gradient-text mb-6" id="result-score"></div>
+                    <button onclick="resetQuiz()" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-semibold transition-all">
+                        🔄 Intentar de Nuevo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: CHECKLIST -->
+    <section id="checklist" class="py-24 px-6 section-hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="badge bg-violet-500/20 text-violet-400 mb-4">Herramienta Práctica</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Checklist del Practicante Profesional</h2>
+            <p class="text-slate-400 mb-8">Usa esta lista para asegurarte de cumplir con las normas de etiqueta cada día en tu práctica.</p>
+
+            <div class="space-y-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-blue-400">🌅 Al Iniciar el Día</h3>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Llegar puntual (o 5 minutos antes)</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Vestir apropiadamente según el código de la empresa</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Saludar a colegas y supervisores al llegar</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Revisar agenda del día y prioridades</span></div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-green-400">💼 Durante la Jornada</h3>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Mantener el área de trabajo limpia y ordenada</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Limitar uso personal del celular y redes sociales</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Responder emails y mensajes en tiempo adecuado</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Participar activamente en reuniones</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Mantener confidencialidad de información</span></div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-purple-400">🌙 Al Finalizar el Día</h3>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Despedirse de colegas y supervisor</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Organizar el escritorio para el día siguiente</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Revisar pendientes y planificar el día siguiente</span></div>
+                    <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"><svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div><span class="text-slate-300 text-sm">Reflexionar: ¿Qué aprendí hoy? ¿Qué puedo mejorar?</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 px-6 border-t border-slate-800 text-center">
+        <div class="max-w-2xl mx-auto">
+            <h3 class="text-2xl font-bold gradient-text mb-4">¡Éxito en tu Práctica Empresarial!</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Recuerda: la etiqueta y el protocolo no son reglas rígidas para limitar tu libertad, sino herramientas para construir relaciones profesionales sólidas y abrir puertas a oportunidades.
+            </p>
+            <div class="glass rounded-xl p-6 inline-block">
+                <p class="text-slate-300 text-sm font-medium">"La excelencia no es un acto, sino un hábito."</p>
+                <p class="text-slate-500 text-xs mt-2">— Aristóteles</p>
+            </div>
+            <p class="text-slate-600 text-xs mt-8">Guía de Etiqueta y Protocolo Empresarial · Práctica Empresarial 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.section-hidden').forEach(el => observer.observe(el));
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Update nav dots
+            const sections = document.querySelectorAll('section[id]');
+            const dots = document.querySelectorAll('.nav-dot');
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (scrollTop >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.dataset.section === currentSection) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+
+        // Nav dots click
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                document.getElementById(dot.dataset.section).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        // Accordion
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            const isOpen = content.classList.contains('open');
+
+            document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+            document.querySelectorAll('.accordion-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (!isOpen) {
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Checklist
+        function toggleCheck(item) {
+            const box = item.querySelector('.check-box');
+            const check = box.querySelector('svg');
+            box.classList.toggle('checked');
+            check.classList.toggle('hidden');
+            item.querySelector('span').classList.toggle('line-through');
+        }
+
+        // Quiz
+        const quizData = [
+            {
+                question: "¿Cuál es la diferencia principal entre etiqueta y protocolo?",
+                options: [
+                    "No hay diferencia, son lo mismo",
+                    "La etiqueta es flexible y cotidiana; el protocolo es formal y estructurado",
+                    "El protocolo es informal y la etiqueta es rígida",
+                    "Solo el protocolo se usa en empresas"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué debes hacer si llegarás tarde a tu primer día de práctica?",
+                options: [
+                    "Llegar tarde sin avisar y disculparte al llegar",
+                    "Inventar una excusa elaborada por mensaje",
+                    "Avisar inmediatamente a tu supervisor con una disculpa breve",
+                    "Fingir que no pasó nada"
+                ],
+                correct: 2
+            },
+            {
+                question: "En una comida de negocios, ¿quién debe empezar a comer primero?",
+                options: [
+                    "El practicante, para mostrar entusiasmo",
+                    "El anfitrión o la persona de mayor rango",
+                    "El que tenga más hambre",
+                    "Todos al mismo tiempo sin esperar"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la forma correcta de presentar a una persona de menor rango a una de mayor rango?",
+                options: [
+                    "Primero la de mayor rango a la de menor rango",
+                    "En orden alfabético",
+                    "Primero la de menor rango a la de mayor rango",
+                    "No importa el orden"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuánto tiempo máximo debes tardar en responder un correo electrónico laboral?",
+                options: [
+                    "Inmediatamente, siempre al instante",
+                    "Máximo 24 horas en días hábiles",
+                    "Una semana está bien",
+                    "Solo si te interesa el tema"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué posición de cubiertos indica que has terminado de comer?",
+                options: [
+                    "Cruzados sobre el plato",
+                    "Juntos en el plato, en posición de las 4:20",
+                    "A los lados del plato",
+                    "Debajo de la servilleta"
+                ],
+                correct: 1
+            },
+            {
+                question: "En una reunión virtual, ¿qué debes hacer antes de conectarte?",
+                options: [
+                    "Nada, solo entrar",
+                    "Probar cámara y micrófono, verificar fondo y vestimenta",
+                    "Solo encender la cámara",
+                    "Avisar que llegarás tarde"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la mejor práctica para el networking profesional?",
+                options: [
+                    "Pedir trabajo directamente al primer contacto",
+                    "Hablar solo de ti mismo para impresionar",
+                    "Ser genuino, hacer preguntas y dar antes de recibir",
+                    "Enviar mensajes masivos a desconocidos"
+                ],
+                correct: 2
+            },
+            {
+                question: "Si envías un email con errores a la gerencia, ¿qué debes hacer?",
+                options: [
+                    "Ignorarlo y esperar que nadie lo note",
+                    "Culpar a la autocorrección",
+                    "Enviar un correo con la versión corregida y disculparte brevemente",
+                    "Enviar 10 correos de disculpa"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué no debes hacer en redes sociales como practicante?",
+                options: [
+                    "Actualizar tu LinkedIn",
+                    "Compartir información confidencial de la empresa",
+                    "Seguir a la empresa en sus redes",
+                    "Publicar un logro profesional"
+                ],
+                correct: 1
+            }
+        ];
+
+        let quizScore = 0;
+        let answeredQuestions = new Set();
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((q, i) => `
+                <div class="glass-card rounded-2xl p-6" id="quiz-q${i}">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="icon-circle bg-slate-700 text-slate-300 text-sm font-bold">${i + 1}</div>
+                        <h3 class="font-semibold text-slate-200 pt-2">${q.question}</h3>
+                    </div>
+                    <div class="grid gap-3 ml-14">
+                        ${q.options.map((opt, j) => `
+                            <div class="quiz-option" onclick="answerQuiz(${i}, ${j})" id="opt-${i}-${j}">
+                                <span class="inline-flex items-center gap-3">
+                                    <span class="w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-xs font-bold">${String.fromCharCode(65 + j)}</span>
+                                    <span class="text-sm text-slate-300">${opt}</span>
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qIndex, optIndex) {
+            if (answeredQuestions.has(qIndex)) return;
+            answeredQuestions.add(qIndex);
+
+            const correct = quizData[qIndex].correct;
+            
+            // Mark correct answer
+            document.getElementById(`opt-${qIndex}-${correct}`).classList.add('correct');
+            
+            if (optIndex !== correct) {
+                document.getElementById(`opt-${qIndex}-${optIndex}`).classList.add('incorrect');
+            } else {
+                quizScore++;
+            }
+
+            // Disable all options for this question
+            quizData[qIndex].options.forEach((_, j) => {
+                document.getElementById(`opt-${qIndex}-${j}`).style.pointerEvents = 'none';
+            });
+
+            // Check if all answered
+            if (answeredQuestions.size === quizData.length) {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const results = document.getElementById('quiz-results');
+            results.classList.remove('hidden');
+            
+            const percentage = Math.round((quizScore / quizData.length) * 100);
+            
+            document.getElementById('result-score').textContent = `${quizScore}/${quizData.length} (${percentage}%)`;
+            
+            if (percentage >= 90) {
+                document.getElementById('result-emoji').textContent = '🏆';
+                document.getElementById('result-title').textContent = '¡Excelente!';
+                document.getElementById('result-message').textContent = 'Dominas la etiqueta y el protocolo empresarial. Estás listo para causar una gran impresión en tu práctica.';
+            } else if (percentage >= 70) {
+                document.getElementById('result-emoji').textContent = '⭐';
+                document.getElementById('result-title').textContent = '¡Muy bien!';
+                document.getElementById('result-message').textContent = 'Tienes un buen conocimiento. Revisa los temas donde fallaste para perfeccionarte.';
+            } else if (percentage >= 50) {
+                document.getElementById('result-emoji').textContent = '📚';
+                document.getElementById('result-title').textContent = 'Buen esfuerzo';
+                document.getElementById('result-message').textContent = 'Necesitas repasar algunos conceptos. Vuelve a leer los módulos y mejora tu puntuación.';
+            } else {
+                document.getElementById('result-emoji').textContent = '💪';
+                document.getElementById('result-title').textContent = 'Sigue practicando';
+                document.getElementById('result-message').textContent = 'Te recomendamos revisar toda la guía nuevamente. La etiqueta profesional es fundamental para tu éxito.';
+            }
+
+            results.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            answeredQuestions.clear();
+            document.getElementById('quiz-results').classList.add('hidden');
+            renderQuiz();
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize quiz
+        renderQuiz();
+    </script>
+</body>
+</html>
+
